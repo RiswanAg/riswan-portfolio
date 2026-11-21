@@ -1,6 +1,7 @@
 # Deployment (Cloudflare Workers)
 
 The site runs on Cloudflare Workers through the [OpenNext Cloudflare adapter](https://opennext.js.org/cloudflare).
+It's live at <https://riswanhamua.com> (also `www.riswanhamua.com` and `https://riswan-portfolio.riswanhamua10.workers.dev`).
 Every page, sitemap and social card is prerendered at build time. Only the guestbook API (`/api/guestbook`) runs per request.
 
 | File | What it does |
@@ -21,7 +22,7 @@ The free Workers plan is enough. The compressed Worker is about 2.2 MB, under th
    - **Production branch:** `main`
    - The project name must be `riswan-portfolio`, matching `name` in `wrangler.jsonc`.
 4. Under **Settings → Build → Build variables and secrets**, add:
-   - `NEXT_PUBLIC_SITE_URL` = your production URL, for example `https://riswan-portfolio.<your-subdomain>.workers.dev` or your own domain.
+   - `NEXT_PUBLIC_SITE_URL` = your production URL. Currently `https://riswanhamua.com`.
 
    It's needed at **build** time because canonical URLs, the sitemap and social cards are baked into the build. Without it they point to `http://localhost:3000`.
 5. Save and deploy. After the first deploy, the URL appears on the Worker's overview page. If you didn't know it at step 4, set the variable now and redeploy.
@@ -39,7 +40,9 @@ Until they're set, the guestbook shows "opens soon" and the rest of the site wor
 
 ## Custom domain
 
-Go to **Worker → Settings → Domains & Routes → Add → Custom domain**. The domain's DNS must be on Cloudflare (free). Then update `NEXT_PUBLIC_SITE_URL` to the new domain and redeploy.
+`riswanhamua.com` is registered at Spaceship, with its nameservers pointed at Cloudflare (`carmelo.ns.cloudflare.com`, `magali.ns.cloudflare.com`). The zone is on Cloudflare's free plan, and both `riswanhamua.com` and `www.riswanhamua.com` are attached to the Worker as custom domains. **Always Use HTTPS** is on, so `http://` redirects to `https://`.
+
+To add another domain: go to **Worker → Settings → Domains & Routes → Add → Custom domain**. The domain's DNS must be on Cloudflare. Then update `NEXT_PUBLIC_SITE_URL` if it should become the main address, and redeploy (**Deployments → latest build → Retry build**, or push to `main`).
 
 ## Local checks before shipping
 
@@ -70,5 +73,5 @@ Go to **Worker → Deployments**, pick the last good version and choose **Rollba
 - **Social card assets:** the font and portrait used by `lib/og.tsx` are embedded in `lib/og-assets.ts`, because Workers has no filesystem. After changing a file in `assets/og/`, run `node scripts/gen-og-assets.mjs`.
 - **Adding ISR later:** if a page ever uses `revalidate`, switch `open-next.config.ts` to the R2 incremental cache (see the OpenNext caching docs).
 - **Next.js version:** the adapter supports Next `>=16.4.5`. Check its peer range before upgrading Next.
-- **Vercel:** the old Vercel project (team `riswanportfolio`) is still connected to the repo and redeploys on every push. Disconnect it in Vercel → Project → Settings → Git once Cloudflare is live. https://riswan-portfolio.vercel.app is **not** this site: it belongs to someone else.
+- **Vercel:** the site moved off Vercel on 2026-11-21, and the old Vercel project was deleted. `lib/site.ts` still reads Vercel's env vars as a fallback, which does nothing on Cloudflare. https://riswan-portfolio.vercel.app is **not** this site: it belongs to someone else.
 - **Videos:** `.gitignore` excludes `public/**/*.mp4`, so any `previewVideo` path in `lib/data.ts` 404s in production unless the video is hosted elsewhere.

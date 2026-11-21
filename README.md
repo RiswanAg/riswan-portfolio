@@ -2,6 +2,8 @@
 
 Personal portfolio of **Riswan Hamua**, web developer and AI engineer. It covers selected projects (web, AI/computer vision, VR and games), skills, education, awards and contact links.
 
+**Live:** <https://riswanhamua.com>
+
 **Hosting:** Cloudflare Workers (see [`docs/DEPLOY.md`](docs/DEPLOY.md)).
 
 ## Tech stack
