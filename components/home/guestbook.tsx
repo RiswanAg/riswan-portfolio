@@ -12,7 +12,7 @@ export type GuestbookEntry = {
   created_at: string;
 };
 
-type Status = "loading" | "ready" | "off" | "error";
+type Status = "loading" | "ready" | "off";
 
 const MAX_NAME = 40;
 const MAX_MESSAGE = 500;
@@ -21,7 +21,11 @@ const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
-/** Visitor comments stored in Supabase through /api/guestbook. */
+/**
+ * Visitor comments stored in Supabase through /api/guestbook. Renders nothing
+ * until the API confirms it is connected, so an unfinished guestbook never
+ * shows on the live site. Setup: docs/guestbook-setup.md
+ */
 export function Guestbook() {
   const [status, setStatus] = useState<Status>("loading");
   const [entries, setEntries] = useState<GuestbookEntry[]>([]);
@@ -43,7 +47,7 @@ export function Guestbook() {
         setCount(data.count);
         setStatus(data.enabled ? "ready" : "off");
       })
-      .catch(() => !cancelled && setStatus("error"));
+      .catch(() => !cancelled && setStatus("off"));
     return () => {
       cancelled = true;
     };
@@ -105,25 +109,20 @@ export function Guestbook() {
     }
   }
 
-  const disabled = status !== "ready" || sending;
+  if (status !== "ready") return null;
+
   const field =
     "w-full rounded-xl border border-line-2 bg-canvas px-3.5 py-3 text-sm text-ink placeholder:text-dim/80 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25 disabled:opacity-60";
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="mt-6 grid items-start gap-6 lg:grid-cols-2">
       <form onSubmit={submit} className="rounded-3xl border border-line bg-surface p-5 shadow-soft sm:p-7" aria-labelledby="guestbook-title">
         <h3 id="guestbook-title" className="flex items-center gap-2 text-2xl font-bold tracking-tight text-ink">
           <MessageCircle size={20} className="text-accent" aria-hidden /> Write a comment
         </h3>
         <p className="mt-1 text-sm text-dim">Say hi, leave feedback, or tell me what you’re building.</p>
 
-        {status === "off" && (
-          <p className="mt-4 rounded-xl border border-amber/40 bg-amber/10 px-4 py-3 text-sm text-ink">
-            The guestbook opens soon. In the meantime, use the form or the links on this page.
-          </p>
-        )}
-
-        <fieldset disabled={disabled} className="mt-5 space-y-4">
+        <fieldset disabled={sending} className="mt-5 space-y-4">
           {/* honeypot: hidden from people, bots fill it in */}
           <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-px w-px opacity-0" />
           <label className="block">
@@ -195,13 +194,7 @@ export function Guestbook() {
           Comments <span className="font-mono text-accent-strong">({count})</span>
         </h3>
         <div className="mt-4 max-h-[26rem] overflow-y-auto pr-1">
-          {status === "loading" ? (
-            <p className="flex items-center gap-2 py-6 text-sm text-dim">
-              <Loader2 size={16} className="animate-spin" aria-hidden /> Loading comments…
-            </p>
-          ) : status === "error" ? (
-            <p className="py-6 text-sm text-dim">Comments couldn’t be loaded right now.</p>
-          ) : entries.length === 0 ? (
+          {entries.length === 0 ? (
             <p className="py-6 text-sm text-dim">No comments yet. Be the first!</p>
           ) : (
             <ul className="divide-y divide-line">

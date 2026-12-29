@@ -17,13 +17,6 @@ export const PROFILE = {
   cv: "/cv.pdf",
 };
 
-/** Proof points shown directly in the hero — instant recruiter credibility. */
-export const HERO_HIGHLIGHTS = [
-  "CGPA 3.80 · Dean's List ×6",
-  "Silver Award, ITEX 2026",
-  "12 Shipped Projects",
-];
-
 // ─── Home "About Me" section ────────────────────────────────────────────────
 
 export const ABOUT_HOME = {
@@ -33,37 +26,6 @@ export const ABOUT_HOME = {
     "I'm a web developer and AI engineer, currently interning at Kopi Saigon while finishing my Information Technology degree at UTeM. I build websites, dashboards and QR ordering systems for real businesses, and practical AI tools, from computer vision and machine learning pipelines to conversational features.",
   quote: "Leveraging AI as a professional tool, not a replacement.",
 };
-
-export type AboutStat = {
-  icon: "code" | "award" | "star" | "cgpa";
-  value: string;
-  label: string;
-  detail: string;
-  href?: string;
-};
-
-export const ABOUT_STATS: AboutStat[] = [
-  {
-    icon: "cgpa",
-    value: "3.80",
-    label: "Current CGPA",
-    detail: "Bachelor of IT (Game Technology), UTeM",
-  },
-  {
-    icon: "code",
-    value: "15",
-    label: "Total Projects",
-    detail: "Games, VR/AR simulation, video & tools",
-    href: "#portfolio-showcase",
-  },
-  {
-    icon: "award",
-    value: "6",
-    label: "Certificates",
-    detail: "Unity & Unreal coursework, competition and innovation awards",
-    href: "#portfolio-showcase",
-  },
-];
 
 // ─── Certificates ───────────────────────────────────────────────────────────
 
@@ -151,11 +113,16 @@ export type MediaItem = {
 
 export type ProjectKind = "game" | "video" | "other";
 
+/** Portfolio filters. A project can sit under more than one. */
+export type ProjectArea = "web" | "ai" | "game" | "video";
+
+/** "Selected work" on the home page, in order. The first one gets the wide card. */
 export const FEATURED_PROJECT_SLUGS = [
-  "signspeak-bim",
-  "safety-first",
-  "library-management",
+  "norham-qr-pos",
   "pencak",
+  "signspeak-bim",
+  "kopi-saigon-dashboard",
+  "saigonista",
 ] as const;
 
 export type Project = {
@@ -164,6 +131,9 @@ export type Project = {
   /** One short scannable line shown on the card face (e.g. "Solo Dev · Multiplayer"). */
   role: string;
   kind: ProjectKind;
+  areas: ProjectArea[];
+  /** One plain sentence for cards. Keep it under ~110 characters so it is never cut off. */
+  summary: string;
   description: string;
   tech: string[];
   contribution: string;
@@ -173,6 +143,7 @@ export type Project = {
   imageFit?: "cover" | "contain";
   fallbackIcon: string;
   fallbackGradient: string;
+  /** Link to this project's own repository. "#" hides the button; never link the profile page. */
   github: string;
   demo: string;
   /** Optional documentation link. "#" (or omitted) hides the button. */
@@ -192,12 +163,20 @@ export type Project = {
   technicalDetails?: string;
 };
 
+/** The part of a project that cards need, so lists don't ship every write-up to the browser. */
+export type ProjectCardData = Pick<
+  Project,
+  "slug" | "title" | "role" | "kind" | "areas" | "summary" | "tech" | "status" | "image" | "imageFit" | "award"
+>;
+
 export const PROJECTS: Project[] = [
   {
     slug: "norham-qr-pos",
     title: "Norham Coffee QR Ordering & POS",
     role: "Solo Dev · Full-stack ordering & POS",
     kind: "other",
+    areas: ["web"],
+    summary: "Guests order and pay from a table QR. Staff run the counter, prep board and back office in one app.",
     description:
       "QR table ordering and a point-of-sale system for Norham Coffee, a specialty café opening in Kuala Lumpur. Guests scan the table QR, order and pay from their phone, and follow their order live. Staff run the counter POS, the preparation board, tables and a back office from one app.",
     tech: ["TypeScript", "React", "TanStack Start", "Express", "PostgreSQL", "Drizzle", "Better Auth", "Tailwind CSS", "Zod", "Playwright"],
@@ -244,6 +223,8 @@ export const PROJECTS: Project[] = [
     title: "Saigonista",
     role: "Solo Dev · Barista training game",
     kind: "game",
+    areas: ["game", "web"],
+    summary: "A phone game that teaches baristas Kopi Saigon's real recipes, down to the millilitre.",
     description:
       "A barista training game for Kopi Saigon staff. Players learn the chain's real recipes by making them at a virtual bar: measuring liquids to the millilitre, counting scoops, pumping syrups, stirring and adding toppings in the right order, against the clock and an impatient customer. It runs on staff phones as an offline-capable web app, and is being ported to Unity 6.",
     tech: ["TypeScript", "PixiJS", "Vite", "PWA", "Vitest", "Unity 6", "C#", "URP", "WebGL"],
@@ -286,6 +267,8 @@ export const PROJECTS: Project[] = [
     title: "Kopi Saigon Social Insights",
     role: "Solo Dev · Data pipeline & dashboard",
     kind: "other",
+    areas: ["web"],
+    summary: "Shows the marketing team which posts, formats and posting times work, across six platforms and the news.",
     description:
       "An internal dashboard for Kopi Saigon's creative and marketing team that answers \"what should we make next?\". It collects the brand's posts from TikTok, Instagram, Facebook, YouTube, Threads, X and the news, then shows the top posts, which formats and posting times work best, how campaigns did, and which outside creators brought the most reach.",
     tech: ["Python", "FastAPI", "SQLAlchemy", "SQLite", "Playwright", "yt-dlp", "Jinja2", "pytest"],
@@ -322,6 +305,8 @@ export const PROJECTS: Project[] = [
     title: "Kopi Saigon Website",
     role: "Solo Dev · Next.js rebuild",
     kind: "other",
+    areas: ["web"],
+    summary: "Moves kopisaigon.com from WordPress to Next.js one page at a time, keeping every URL.",
     description:
       "A page-by-page rebuild of kopisaigon.com, today a WordPress and Elementor site, as a Next.js app. The first goal is to look and behave exactly like the live site, with the same URLs, before any redesign. Pages not rebuilt yet are still served by WordPress, so every link keeps working during the move. It adds a new MART store page.",
     tech: ["Next.js", "React", "TypeScript", "CSS Modules", "Tailwind CSS", "Motion", "Lenis"],
@@ -356,6 +341,8 @@ export const PROJECTS: Project[] = [
     title: "Norham Coffee Website",
     role: "Solo Dev · Brand website",
     kind: "other",
+    areas: ["web"],
+    summary: "A one-page site in English and Malay for a new specialty coffee bar, built around scroll motion.",
     description:
       "The website for Norham Coffee, a specialty coffee bar opening at Publika, Kuala Lumpur. A one-page site in English and Malay with the café's story, signature drinks, menu, the room, a gallery, beans to take home and how to visit, built around scroll-driven motion.",
     tech: ["HTML", "CSS", "JavaScript", "GSAP", "ScrollTrigger", "Lenis"],
@@ -386,21 +373,28 @@ export const PROJECTS: Project[] = [
     slug: "pencak",
     title: "PENCAK",
     role: "Lead Programmer · Full-body VR tracking",
-    award: "UTeM Representative · DICE 4.0",
+    award: "1st Place, AR/VR · DICE 4.0",
     kind: "game",
+    areas: ["game", "ai"],
+    summary: "A full-body VR trainer for Silat that reads your footwork, not just your hands.",
     description:
-      "A living archive of Silat Seni Gayong: a full-body VR trainer built in Unity for Meta Quest 3. Existing VR martial arts apps track only arms and hands, which breaks down for Silat, where evasion is entirely footwork — so PENCAK pairs the headset with HTC Vive trackers to read stance, stepping and foot position, and validates placement live on a grid mat.",
+      "A living archive of Silat Seni Gayong: a full-body VR trainer built in Unity for Meta Quest 3. Existing VR martial arts apps track only arms and hands, which breaks down for Silat, where evasion is entirely footwork — so PENCAK pairs the headset with HTC Vive trackers to read stance, stepping and foot position, and validates placement live on a grid mat. It won 1st Place in Interactive Media (AR/VR) at DICE 4.0, the Ministry of Higher Education's national competition for student digital startups.",
     tech: ["Unity", "C#", "Meta Quest 3", "HTC Vive Trackers", "Convai", "VR"],
     contribution:
       "Leading the programming for Team IMMERSA: extending Quest 3 with Vive trackers for below-the-waist coverage, building the grid-mat system that validates foot placement in real time, and integrating Convai to turn onboarding into a conversation with a virtual Guru instead of a setup form.",
     status: { label: "In Development", tone: "live" },
     image: "/projects/pencak/thumbnail.png",
-    // Pitch-deck boards, not in-engine captures — captions say so.
+    // Pitch-deck boards and event photos, not in-engine captures.
     gallery: [
       {
         type: "image",
         src: "/projects/pencak/thumbnail.png",
         caption: "PENCAK — a living archive of Silat Seni Gayong",
+      },
+      {
+        type: "image",
+        src: "/journey/award-7-dice-2026-first-place/1.jpg",
+        caption: "1st Place, Interactive Media (AR/VR), DICE 4.0 at PICC Putrajaya, November 2026",
       },
       {
         type: "image",
@@ -434,7 +428,7 @@ export const PROJECTS: Project[] = [
     ],
     fallbackIcon: "footprints",
     fallbackGradient: "from-[#219EBC]/40 via-[#0F2854]/30 to-[#1C4D8D]/50",
-    github: "https://github.com/RiswanAg",
+    github: "#",
     demo: "#",
     featured: true,
     highlights: [
@@ -455,6 +449,8 @@ export const PROJECTS: Project[] = [
     title: "Agrileap",
     role: "Final Year Project · Simulation & AI systems",
     kind: "game",
+    areas: ["game", "ai"],
+    summary: "A smart-farming sim set in an oil-palm nursery, with soil sensors, drones and AI disease detection.",
     description:
       "A cozy smart-farming sim set in an oil-palm nursery: grow smart, farm better, live green. Features IoT soil monitoring, drone scouting, AI disease detection, and a hands-on harvest loop as interactive gameplay.",
     tech: ["Hologram", "Smart Farming", "Unity", "C#", "IoT", "AI", "Simulation"],
@@ -489,7 +485,7 @@ export const PROJECTS: Project[] = [
     ],
     fallbackIcon: "sprout",
     fallbackGradient: "from-[#1C4D8D]/50 via-[#0F2854]/30 to-[#0c2248]/50",
-    github: "https://github.com/RiswanAg",
+    github: "#",
     demo: "#",
     featured: true,
   },
@@ -499,6 +495,8 @@ export const PROJECTS: Project[] = [
     role: "Lead Dev · Online Multiplayer",
     award: "Silver · FTMK Innovation Competition",
     kind: "game",
+    areas: ["game"],
+    summary: "An online multiplayer chase: students sneak out of a Malaysian school hostel, wardens hunt them.",
     description:
       "An online multiplayer game rooted in Malaysian school residential (Asrama Sekolah) culture. Players take on the role of students sneaking out of the dormitory at night, outwitting prefects and wardens in a cat-and-mouse chase built around shared cultural memory. Winner of a Silver Award at the FTMK Workshop 2 Innovation Competition.",
     tech: ["Online Multiplayer", "Unity", "C#", "Netcode", "Game Design"],
@@ -523,6 +521,8 @@ export const PROJECTS: Project[] = [
     role: "Programmer · Co-op systems",
     award: "1st Place · Play Next Game Jam",
     kind: "game",
+    areas: ["game"],
+    summary: "Frantic co-op set in an IT company instead of a kitchen. Playable in the browser.",
     description:
       "A fast, chaotic co-op game inspired by Overcooked, but set in the pressure-cooker of an IT company instead of a kitchen. Built for the Play Next Game Jam, where it took 1st place. Playable in the browser on itch.io.",
     tech: ["Unity", "C#", "Co-op", "Game Design", "Level Design"],
@@ -547,6 +547,8 @@ export const PROJECTS: Project[] = [
     title: "Cave Runner",
     role: "Solo Dev · Multiplatform (PC & Mobile)",
     kind: "game",
+    areas: ["game"],
+    summary: "An endless runner in Unreal Engine 5 that plays on both PC and mobile.",
     description:
       "An endless cave-runner built solo in Unreal Engine 5. Its highlight is true multiplatform play: the same game runs on desktop/PC and mobile, with controls and performance tuned for both. Playable in the browser on itch.io.",
     tech: ["Unreal Engine 5", "Blueprints", "Multiplatform", "Mobile", "Game Design"],
@@ -568,6 +570,8 @@ export const PROJECTS: Project[] = [
     title: "Royal Run",
     role: "Solo Dev · Unity",
     kind: "game",
+    areas: ["game"],
+    summary: "An endless runner in Unity 6 where the road builds itself as you run.",
     description:
       "A king in a cape, sprinting down a stone road that keeps crumbling into existence just ahead of his feet. Royal Run is a 3D endless-runner I built in Unity 6 to push past my first \"hello world\" project, weaving between obstacles, grabbing coins and apples, and outrunning a clock that never lets up.",
     tech: ["Unity 6", "C#", "URP", "Cinemachine", "Input System", "TextMesh Pro"],
@@ -598,6 +602,8 @@ export const PROJECTS: Project[] = [
     title: "MarbleRun",
     role: "Solo Dev · Unreal Engine",
     kind: "game",
+    areas: ["game"],
+    summary: "Tilt the whole level to roll a marble past bumpers and laser gates.",
     description:
       "A small arena adrift in space, where you tilt the whole level to roll a marble past bumper pegs and through laser-wall gates toward a glowing goal. MarbleRun is a physics-based tilt-maze built solo in Unreal Engine Blueprints, where momentum and timing matter more than speed.",
     tech: ["Unreal Engine 5", "Blueprints", "Physics", "Level Design"],
@@ -619,6 +625,8 @@ export const PROJECTS: Project[] = [
     title: "Raylib Platformer",
     role: "Programmer · Team of 4",
     kind: "game",
+    areas: ["game"],
+    summary: "A 2D platformer in C++ with its own level editor, built by a team of four.",
     description:
       "A 2D platformer built for the Game Engine II course, featuring patrol/chase enemies, a shooting mechanic, hazard tiles, and a built-in campaign system with multiple levels. Developed as a 4-person team project.",
     tech: ["C++", "Raylib", "Level Editor", "Game Design"],
@@ -640,6 +648,8 @@ export const PROJECTS: Project[] = [
     title: "SafetyFirst 3D",
     role: "Lead Programmer & Game Designer · Team of 4",
     kind: "game",
+    areas: ["game", "web"],
+    summary: "A browser game that teaches construction safety from real DOSH and OSHA rules.",
     description:
       "Construction accidents in Malaysia are still a huge problem, and a lot of it comes down to workers never really internalising their safety training. We built SafetyFirst 3D to fix that: a browser game where you play a site safety officer across three levels, picking the right PPE, hunting for hidden hazards in a 3D construction scene, and racing an obstacle course while answering DOSH safety questions. Every rule in the game is pulled straight from real Malaysian regulations (OSHA 1994, the Factories and Machinery Act, DOSH's HIRARC guidelines), so it lines up with what TVET students are actually meant to learn.",
     tech: ["Three.js", "JavaScript", "HTML5 Canvas", "Game Design", "DOSH/OSHA Compliance"],
@@ -670,7 +680,7 @@ export const PROJECTS: Project[] = [
       "Level 3 was originally taking 8 to 15 seconds to load with an inconsistent frame rate, caused by over 150 objects in the scene graph, expensive shadow calculations, and heavy MeshStandardMaterial lighting. I led the optimisation pass that disabled shadows entirely, switched materials to flat-shaded MeshBasicMaterial, and trimmed the scene down to about 30 essential objects, bringing load time under 2 seconds while keeping full gameplay intact. We also replaced emoji-based icons with CSS-drawn shapes after testing showed they rendered inconsistently across browsers and operating systems.",
     fallbackIcon: "shield-check",
     fallbackGradient: "from-[#BDE8F5]/20 via-[#4988C4]/30 to-[#1C4D8D]/50",
-    github: "https://github.com/RiswanAg",
+    github: "#",
     docs: "/projects/safety-first/report.pdf",
     demo: "https://youtu.be/9-36LglMajU",
   },
@@ -679,6 +689,8 @@ export const PROJECTS: Project[] = [
     title: "Mars Marine",
     role: "Solo Dev · Unreal Engine 5 (Blueprints only)",
     kind: "game",
+    areas: ["game"],
+    summary: "A wave-survival shooter on Mars, built entirely in Unreal Blueprints.",
     description:
       "A wave-based survival shooter built in Unreal Engine 5.8. A lone marine holds a position on the surface of Mars against escalating waves of alien creatures, fighting them off with a hitscan assault rifle while staying inside the mission area as the fight grows harder wave after wave.",
     tech: ["Unreal Engine 5.8", "Blueprints", "Enhanced Input", "Niagara", "UMG"],
@@ -708,6 +720,8 @@ export const PROJECTS: Project[] = [
     title: "Library Management System",
     role: "Solo · Backend & database design",
     kind: "other",
+    areas: ["web"],
+    summary: "A C++ and MySQL console system that handles borrowing, returns and late fines.",
     description:
       "I built this as a Workshop 1 project after noticing how much librarians still do by hand: writing down who borrowed what, chasing overdue books, and calculating late fines on paper. My goal was to take all of that off their plate. It's a console app written in C++ with a MySQL database underneath, and it gives Admins, Staff, and Students their own dedicated portal so each person only sees what's relevant to them.",
     tech: ["C++", "MySQL", "OOP"],
@@ -737,7 +751,7 @@ export const PROJECTS: Project[] = [
     ],
     fallbackIcon: "book-open",
     fallbackGradient: "from-[#4988C4]/50 via-[#1C4D8D]/30 to-[#0F2854]/50",
-    github: "https://github.com/RiswanAg",
+    github: "#",
     demo: "#",
     docs: "/projects/library/report.pdf",
   },
@@ -746,16 +760,22 @@ export const PROJECTS: Project[] = [
     title: "SignSpeak BIM",
     role: "Solo Dev · Computer Vision & ML pipeline",
     kind: "other",
+    areas: ["ai"],
+    summary: "A hand-sign recognition pipeline, from webcam recording to a trained model at 98.59% accuracy.",
     description:
       "A real-time computer vision application that recognizes custom hand signs through a webcam using MediaPipe and classical machine learning. The project includes a complete ML pipeline from dataset collection to live recognition, and is being developed incrementally with a milestone-driven approach.",
     tech: ["Python", "OpenCV", "MediaPipe", "scikit-learn", "NumPy", "Joblib"],
     contribution:
       "Designed the full project architecture and computer vision workflow, then built the dataset recording system and landmark preprocessing pipeline, the machine learning training pipeline comparing multiple classifiers, and automatic best-model selection with evaluation and metadata generation, all in a modular, unit-tested Python codebase.",
     status: { label: "In Development", tone: "live" },
-    image: "/projects/signspeak-bim/thumbnail.png",
+    image: "/projects/signspeak-bim/thumbnail.webp",
+    // Drawn by scripts/gen-signspeak-art.mjs: a diagram, not a screenshot.
+    gallery: [
+      { type: "image", src: "/projects/signspeak-bim/thumbnail.webp", caption: "Diagram: the 21 hand landmarks MediaPipe returns, which become the model's input" },
+    ],
     fallbackIcon: "hand",
     fallbackGradient: "from-[#219EBC]/30 via-[#0F2854]/40 to-[#1C4D8D]/50",
-    github: "https://github.com/RiswanAg",
+    github: "#",
     demo: "#",
     docs: "#",
     highlights: [
@@ -790,6 +810,8 @@ export const PROJECTS: Project[] = [
     title: "Mission: Delivered",
     role: "Director · Editor · Cameraman",
     kind: "video",
+    areas: ["video"],
+    summary: "A five-minute cinematic ad for Shopee that mixes live footage, motion graphics and AI video.",
     description:
       "A 5-minute cinematic ad for Shopee, produced as a motion-graphics project. I directed the piece, ran the camera, and handled almost all of the editing, blending live footage with motion graphics and AI-generated video (Higgsfield) into one polished spot. The project I'm proudest of, and where I fell in love with editing all over again.",
     tech: ["Directing", "Video Editing", "Motion Graphics", "AI Video", "Higgsfield", "Cinematography"],
@@ -810,6 +832,8 @@ export const PROJECTS: Project[] = [
     title: "Kinetic Typography",
     role: "Motion Designer · Intro & Closing",
     kind: "video",
+    areas: ["video"],
+    summary: "A team introduction told through animated type in After Effects.",
     description:
       "A kinetic-typography motion piece built entirely in After Effects, made with a team of four to introduce ourselves. I animated the opening introduction, my own segment, and the closing, and chose the track that ties it all together.",
     tech: ["After Effects", "Kinetic Typography", "Motion Graphics", "Sound Design"],
@@ -830,6 +854,8 @@ export const PROJECTS: Project[] = [
     title: "Projek Inovasi Sosial",
     role: "Video Production · Editor & Cameraman",
     kind: "video",
+    areas: ["video"],
+    summary: "A pitch video for a social-innovation idea, filmed and edited start to finish.",
     description:
       "A group video for a Critical Thinking course pitching a social-innovation idea. I handled the full video production, shooting all the footage as cameraman and editing the whole piece together into a clear, polished final cut.",
     tech: ["Video Editing", "Cinematography", "Video Production", "Storytelling"],
@@ -845,6 +871,13 @@ export const PROJECTS: Project[] = [
     github: "#",
     demo: "https://youtu.be/tQFBa98peRI",
   },
+];
+
+/** Proof points along the bottom of the hero. */
+export const HERO_FACTS = [
+  { value: "1st Place", label: "AR/VR, DICE 4.0 national competition" },
+  { value: "3.82", label: "CGPA, Dean's List ×6" },
+  { value: String(PROJECTS.length), label: "projects, from web apps to VR" },
 ];
 
 // ─── Skills (grouped) ──────────────────────────────────────────────────────
@@ -931,6 +964,16 @@ export type Achievement = {
 };
 
 export const ACHIEVEMENTS: Achievement[] = [
+  {
+    year: "November 2026",
+    title: "1st Place, Interactive Media (AR/VR), DICE 4.0",
+    summary: "PENCAK, our full-body VR Silat trainer, took 1st Place in its category at the national final.",
+    highlight: "1st Place · National",
+    description:
+      "Team IMMERSA represented UTeM at DICE 4.0 (Digital Innovation Creativepreneur), the Ministry of Higher Education's national competition for student digital startups, and won 1st Place in the Interactive Media (AR/VR) category at PICC Putrajaya. Our entry was PENCAK, a VR trainer for Silat Seni Gayong that reads footwork as well as hands. I was the team's lead programmer.",
+    icon: "trophy",
+    projectSlug: "pencak",
+  },
   {
     year: "2026",
     title: "Silver Award, ITEX 2026",
@@ -1043,14 +1086,15 @@ export const EXPERIENCES: Experience[] = [
     organisation: "PENCAK · Team IMMERSA, DICE 4.0",
     summary:
       "Building a full-body VR Silat trainer that tracks the one thing other martial arts apps ignore: your feet.",
-    highlight: "UTeM Representative",
+    highlight: "1st Place · DICE 4.0",
     description:
-      "PENCAK is a VR trainer for Silat Seni Gayong, built in Unity for Meta Quest 3 by Team IMMERSA. Existing VR martial arts apps track only arms and hands, which breaks down for Silat, where evasion is entirely footwork — so I pair the headset with HTC Vive trackers to read stance, stepping and foot position, and validate placement live on a grid mat that marks the next step and confirms it once the player lands it. Onboarding runs through a conversational AI Guru built on Convai instead of a setup form, gathering the details that drive body calibration and difficulty, then staying available mid-session to repeat a demonstration or answer a question. The pitch was approved at the UniSZA startup bootcamp, and our four-person team was selected to represent UTeM at DICE 4.0 (Digital Innovation Creativepreneur), the Ministry of Higher Education's national competition for student digital startups, held at UniSZA from 31 July to 3 August 2026.",
+      "PENCAK is a VR trainer for Silat Seni Gayong, built in Unity for Meta Quest 3 by Team IMMERSA. Existing VR martial arts apps track only arms and hands, which breaks down for Silat, where evasion is entirely footwork — so I pair the headset with HTC Vive trackers to read stance, stepping and foot position, and validate placement live on a grid mat that marks the next step and confirms it once the player lands it. Onboarding runs through a conversational AI Guru built on Convai instead of a setup form, gathering the details that drive body calibration and difficulty, then staying available mid-session to repeat a demonstration or answer a question. The pitch was approved at the UniSZA startup bootcamp, and our four-person team was selected to represent UTeM at DICE 4.0 (Digital Innovation Creativepreneur), the Ministry of Higher Education's national competition for student digital startups. After the Digital Creative Camp at UniSZA from 31 July to 3 August 2026, we won 1st Place in Interactive Media (AR/VR) at PICC Putrajaya in November.",
     tags: ["Unity", "Meta Quest 3", "Vive Trackers", "Convai", "VR"],
     projectSlug: "pencak",
     gallery: [
       "/journey/experience-3-pencak-dice/1.jpg",
       "/journey/experience-3-pencak-dice/2.jpg",
+      "/journey/experience-3-pencak-dice/3.jpg",
     ],
   },
   {
@@ -1089,8 +1133,8 @@ export const EXPERIENCES: Experience[] = [
       "Designing and building web systems for an independent coffee business.",
     highlight: "Client Work",
     description:
-      "Freelance client work for Norham Coffee, taking each piece from brief to a working build: a Next.js website, dashboards for the business and a QR ordering and POS flow, built around how a small café actually runs.",
-    tags: ["Next.js", "TypeScript", "Dashboards", "QR Ordering", "POS"],
+      "Freelance client work for Norham Coffee, taking each piece from brief to a working build: the brand website, dashboards for the business and a QR ordering and POS flow, built around how a small café actually runs.",
+    tags: ["TypeScript", "Dashboards", "QR Ordering", "POS"],
   },
 ];
 
@@ -1116,7 +1160,7 @@ export const EDUCATION: Education[] = [
     institution: "Universiti Teknikal Malaysia Melaka (UTeM)",
     qualification:
       "Bachelor of Information Technology (Game Technology) with Honours, FTMK",
-    grade: "CGPA 3.80",
+    grade: "CGPA 3.82",
     summary: "Game Technology degree with Dean's List recognition every single semester.",
     highlight: "Dean's List ×6",
     description:

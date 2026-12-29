@@ -82,6 +82,7 @@ const EXPERIENCE_FOLDERS = [
 ];
 
 const AWARD_FOLDERS = [
+  "award-7-dice-2026-first-place",
   "award-1-itex-2026-silver",
   "award-2-ftmk-sneakout-silver",
   "award-3-game-jam-wins",
@@ -98,7 +99,7 @@ const galleryPaths = (folder: string): string[] => [
 
 function buildMilestones(): Milestone[] {
   const expSort = [2025.1, 2024.9, 2026.5, 2026.6, 2026.95, 2026.9];
-  const achSort = [2026.4, 2025.4, 2025.2, 2026.3, 2022.1, 2020.1];
+  const achSort = [2026.8, 2026.4, 2025.4, 2025.2, 2026.3, 2022.1, 2020.1];
 
   const work: Milestone[] = EXPERIENCES.map((e, i) => {
     const folder = EXPERIENCE_FOLDERS[i] ?? `experience-${i + 1}`;

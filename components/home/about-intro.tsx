@@ -41,10 +41,9 @@ export function AboutIntro() {
   const contentOpacity = useTransform(scrollYProgress, [0.08, 0.4], [0, 1]);
 
   const firstName = PROFILE.name.split(" ")[0];
-  const lastName = PROFILE.name.split(" ").slice(1).join(" ");
 
   return (
-    <section id="about" ref={ref} aria-labelledby="about-title" className={pinned ? "relative h-[210vh]" : "relative pb-10 pt-28"}>
+    <section id="about" ref={ref} aria-labelledby="about-title" className={pinned ? "relative h-[160vh]" : "relative pb-10 pt-28"}>
       <div className={pinned ? "sticky top-0 flex h-svh items-center overflow-hidden" : ""}>
         <motion.h2
           id="about-title"
@@ -67,8 +66,6 @@ export function AboutIntro() {
               <p className="text-3xl font-extrabold tracking-tight text-accent sm:text-4xl">{ABOUT_HOME.greeting}</p>
               <p className="mt-2 text-5xl font-black leading-[0.95] tracking-tight text-ink sm:text-6xl xl:text-7xl">
                 {firstName}
-                <br />
-                {lastName}
               </p>
               <p className="mt-4 font-mono text-sm text-dim">{PROFILE.roles.slice(0, 3).join(" · ")}</p>
               <a

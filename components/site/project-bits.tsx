@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Award, BrainCircuit, Clapperboard, Gamepad2 } from "lucide-react";
-import type { Project } from "@/lib/data";
+import type { Project, ProjectCardData } from "@/lib/data";
 import { SmartImage } from "@/components/ui/SmartImage";
 import { SpotlightCard } from "@/components/aceternity/spotlight-card";
 import { cn } from "@/lib/utils";
@@ -43,7 +43,7 @@ export function TechChip({ children, className }: { children: string; className?
 const KIND_ICON = { game: Gamepad2, video: Clapperboard, other: BrainCircuit } as const;
 
 /** Shown when a project has no artwork yet (or it fails to load). */
-function MediaFallback({ project }: { project: Project }) {
+function MediaFallback({ project }: { project: ProjectCardData }) {
   const Icon = KIND_ICON[project.kind];
   return (
     <div className="relative flex h-full w-full items-center justify-center overflow-hidden">
@@ -63,7 +63,7 @@ export function ProjectMedia({
   eager = false,
   className,
 }: {
-  project: Project;
+  project: ProjectCardData;
   sizes: string;
   eager?: boolean;
   className?: string;
@@ -78,7 +78,7 @@ export function ProjectMedia({
         className={cn(
           "transition-transform duration-700 ease-out group-hover/spot:scale-[1.04] motion-reduce:transition-none",
           // The opaque background stops the fallback showing through letterboxing.
-          project.imageFit === "contain" ? "bg-surface-2 object-contain p-4" : "object-cover",
+          project.imageFit === "contain" ? "bg-surface-2 object-contain p-4" : "object-cover object-top",
         )}
         fallback={<MediaFallback project={project} />}
       />
@@ -87,13 +87,13 @@ export function ProjectMedia({
 }
 
 /** Compact card used in the archive and the "more projects" rail. */
-export function ProjectCard({ project, className }: { project: Project; className?: string }) {
+export function ProjectCard({ project, className }: { project: ProjectCardData; className?: string }) {
   return (
     <SpotlightCard as="article" className={cn("flex h-full flex-col", className)}>
       <ProjectMedia
         project={project}
         sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, calc(100vw - 40px)"
-        className="aspect-[16/10] border-b border-line"
+        className="aspect-video border-b border-line"
       />
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-center justify-between gap-3">
@@ -109,7 +109,7 @@ export function ProjectCard({ project, className }: { project: Project; classNam
             {project.title}
           </Link>
         </h3>
-        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-dim">{project.description}</p>
+        <p className="mt-2 text-sm leading-relaxed text-dim">{project.summary}</p>
         {project.award && (
           <p className="mt-3 flex items-start gap-1.5 text-xs font-medium text-amber-strong">
             <Award size={14} className="mt-px shrink-0" aria-hidden />

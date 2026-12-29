@@ -26,11 +26,11 @@ export function ContactForm({ to }: { to: string }) {
     "w-full rounded-xl border border-line-2 bg-canvas py-3 pl-10 pr-3 text-sm text-ink placeholder:text-dim/80 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25";
 
   return (
-    <form onSubmit={submit} className="rounded-3xl border border-line bg-surface p-5 shadow-soft sm:p-7" aria-labelledby="get-in-touch">
+    <form onSubmit={submit} className="h-full rounded-3xl border border-line bg-surface p-5 shadow-soft sm:p-7" aria-labelledby="get-in-touch">
       <h3 id="get-in-touch" className="text-2xl font-bold tracking-tight text-accent-strong">
         Get in touch
       </h3>
-      <p className="mt-1 text-sm text-dim">Something to discuss? Send a message directly.</p>
+      <p className="mt-1 text-sm text-dim">This opens your email app with the message ready to send.</p>
 
       <div className="mt-6 space-y-3">
         <label className="relative block">
@@ -54,7 +54,7 @@ export function ContactForm({ to }: { to: string }) {
         type="submit"
         className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 text-sm font-bold text-on-accent shadow-[0_10px_30px_-12px_var(--accent)] transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
       >
-        <Send size={16} aria-hidden /> Send message
+        <Send size={16} aria-hidden /> Write the email
       </button>
       <p aria-live="polite" className="mt-3 min-h-5 text-xs text-dim">
         {sent && (

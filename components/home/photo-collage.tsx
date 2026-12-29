@@ -65,7 +65,7 @@ export function PhotoCollage({ photos }: { photos: CollagePhoto[] }) {
   if (shown.length === 0) return null;
 
   return (
-    <section ref={ref} aria-labelledby="moments-title" className={reduce ? "relative" : "relative h-[230vh]"}>
+    <section ref={ref} aria-labelledby="moments-title" className={reduce ? "relative" : "relative h-[180vh]"}>
       <div className={reduce ? "relative h-[110svh] overflow-hidden" : "sticky top-0 h-svh overflow-hidden"}>
         <h2
           id="moments-title"

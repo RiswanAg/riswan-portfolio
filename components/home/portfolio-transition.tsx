@@ -22,7 +22,7 @@ export function PortfolioTransition() {
   if (reduce) return null;
 
   return (
-    <div ref={ref} id="portfolio-sweep" aria-hidden className="relative h-[170vh]">
+    <div ref={ref} id="portfolio-sweep" aria-hidden className="relative h-[125vh]">
       {/* the nav stays in its dark style while the backdrop is still navy */}
       <span data-nav="dark" className="pointer-events-none absolute inset-x-0 top-0 h-[62%]" />
       <div className="sticky top-0 h-svh overflow-hidden">

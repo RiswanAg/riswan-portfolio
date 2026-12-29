@@ -1,7 +1,7 @@
 # Guestbook setup (Supabase)
 
-The contact section has a guestbook. Until Supabase is connected it shows
-"The guestbook opens soon" and the form is disabled, so the site works without it.
+The contact section has a guestbook. It stays hidden until Supabase is connected,
+then appears under the contact form on its own, so the site works without it.
 
 ## 1. Create the database pieces
 

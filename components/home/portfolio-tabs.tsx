@@ -5,9 +5,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
 import { ArrowRight, ArrowUpRight, BadgeCheck, ChevronLeft, ChevronRight, Code2, Trophy, X } from "lucide-react";
+import type { ProjectCardData } from "@/lib/data";
 import { Container } from "@/components/site/section-header";
 import { cn } from "@/lib/utils";
 import { PORTFOLIO_TAB_EVENT, type PortfolioTab } from "./portfolio-events";
+import { ProjectGrid } from "./project-grid";
 
 export type AwardDetail = {
   title: string;
@@ -24,7 +26,7 @@ export type PortfolioCard = {
   text: string;
   image?: string;
   fit?: "cover" | "contain";
-  /** Internal route or external URL; awards open a dialog instead. */
+  /** Certificate URL; awards open a dialog instead. */
   href?: string;
   cta: string;
   award?: AwardDetail;
@@ -36,7 +38,9 @@ const TABS: { id: PortfolioTab; label: string; icon: typeof Code2 }[] = [
   { id: "awards", label: "Awards", icon: Trophy },
 ];
 
-export function PortfolioTabs({ cards }: { cards: Record<PortfolioTab, PortfolioCard[]> }) {
+export type PortfolioCards = Record<Exclude<PortfolioTab, "projects">, PortfolioCard[]>;
+
+export function PortfolioTabs({ projects, cards }: { projects: ProjectCardData[]; cards: PortfolioCards }) {
   const reduce = useReducedMotion();
   const [tab, setTab] = useState<PortfolioTab>("projects");
   const [award, setAward] = useState<AwardDetail | null>(null);
@@ -59,7 +63,7 @@ export function PortfolioTabs({ cards }: { cards: Record<PortfolioTab, Portfolio
   }
 
   return (
-    <section id="portfolio-showcase" aria-labelledby="portfolio-title" className="relative scroll-mt-4 pb-16 pt-24 sm:pt-28">
+    <section id="portfolio-showcase" aria-labelledby="portfolio-title" className="relative -scroll-mt-14 pb-16 pt-24 sm:pt-28">
       <Container>
         <div className="relative text-center">
           <p aria-hidden className="pointer-events-none select-none text-[18vw] font-black leading-none tracking-tight text-ink/[0.06] sm:text-[9rem]">
@@ -122,7 +126,11 @@ export function PortfolioTabs({ cards }: { cards: Record<PortfolioTab, Portfolio
             exit={reduce ? undefined : { opacity: 0, x: -40 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           >
-            <Carousel cards={cards[tab]} onAward={setAward} />
+            {tab === "projects" ? (
+              <ProjectGrid projects={projects} />
+            ) : (
+              <Carousel cards={cards[tab]} onAward={setAward} />
+            )}
           </motion.div>
         </AnimatePresence>
       </div>
@@ -163,10 +171,10 @@ function Carousel({ cards, onAward }: { cards: PortfolioCard[]; onAward: (award:
       <ul
         ref={track}
         onScroll={measure}
-        className="no-scrollbar relative flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-[max(1.25rem,calc((100vw-72rem)/2+2rem))] pb-10 pt-2"
+        className="no-scrollbar relative flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth scroll-px-[max(1.25rem,calc((100vw-72rem)/2+2rem))] px-[max(1.25rem,calc((100vw-72rem)/2+2rem))] pb-10 pt-2"
       >
         {cards.map((card) => (
-          <li key={card.key} className="w-[78vw] max-w-[19.5rem] shrink-0 snap-start scroll-ml-5 sm:w-[19.5rem]">
+          <li key={card.key} className="w-[78vw] max-w-[19.5rem] shrink-0 snap-start sm:w-[19.5rem]">
             <PortfolioCardView card={card} onAward={onAward} />
           </li>
         ))}
