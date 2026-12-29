@@ -153,6 +153,8 @@ export type Project = {
   award?: string;
   previewVideo?: string;
   gallery?: MediaItem[];
+  /** The look behind the project: one wide 16:9 board, shown full width under the gallery. */
+  moodBoard?: { src: string; alt: string; text: string };
   /** Scannable feature list, shown as a checklist on the detail page. */
   highlights?: string[];
   /** Development timeline / roadmap, rendered as a progress bar + checklist. */
@@ -176,38 +178,42 @@ export const PROJECTS: Project[] = [
     role: "Solo Dev · Full-stack ordering & POS",
     kind: "other",
     areas: ["web"],
-    summary: "Guests order and pay from a table QR. Staff run the counter, prep board and back office in one app.",
+    summary: "Guests order from a table QR. The counter, the bar and the owner's console run on the same system.",
     description:
-      "QR table ordering and a point-of-sale system for Norham Coffee, a specialty café opening in Kuala Lumpur. Guests scan the table QR, order and pay from their phone, and follow their order live. Staff run the counter POS, the preparation board, tables and a back office from one app.",
+      "QR ordering and a point-of-sale system for Norham Coffee, a specialty café opening in Kuala Lumpur. Guests scan the table QR, order and pay on their phone, and follow the order live. Staff run the counter and the bar from an iPad, and the owner sees every outlet in a separate console.",
     tech: ["TypeScript", "React", "TanStack Start", "Express", "PostgreSQL", "Drizzle", "Better Auth", "Tailwind CSS", "Zod", "Playwright"],
     contribution:
-      "Designed and built it solo, end to end: the product requirements and data model, an Express API that holds every business rule, two TanStack Start apps (customer and staff), the payment adapter boundary, and the integration tests and browser checks that walk through a full paid order.",
+      "Designed and built it solo, end to end: the product requirements and data model, an Express API that holds every business rule, three web apps (guest, counter and console), and the tests that walk through a full paid order. I also drew the design system the screens are built from.",
     status: { label: "In Development", tone: "proto" },
-    image: "/projects/norham-qr-pos/thumbnail.webp",
-    // Captured from a local development run: placeholder menu and prices, simulated payments.
+    image: "/projects/norham-qr-pos/cover.webp",
+    // Real screens from a local run with demo data: placeholder menu, prices and outlets, simulated payments.
+    // The cover and the mood board are 3D renders.
     gallery: [
-      { type: "image", src: "/projects/norham-qr-pos/thumbnail.webp", caption: "Counter POS: cash sale with quick amounts and the change to give" },
-      { type: "image", src: "/projects/norham-qr-pos/prep-board.webp", caption: "Preparation board: tickets oldest first, with modifiers, notes and age colours" },
-      { type: "image", src: "/projects/norham-qr-pos/table-qr.webp", caption: "Seating a table issues a one-time join code and QR for the group" },
-      { type: "image", src: "/projects/norham-qr-pos/orders-refund.webp", caption: "Orders & payments: canceling a paid item records the refund" },
-      { type: "image", src: "/projects/norham-qr-pos/customer-menu.webp", caption: "Guest menu on the phone (placeholder menu and prices)" },
-      { type: "image", src: "/projects/norham-qr-pos/product-options.webp", caption: "Drink options with priced modifiers and a note for the barista" },
-      { type: "image", src: "/projects/norham-qr-pos/order-confirmed.webp", caption: "Order confirmed after payment, with live progress" },
+      { type: "image", src: "/projects/norham-qr-pos/cover.webp", caption: "The counter POS and the guest menu (3D render, real screens)" },
+      { type: "image", src: "/projects/norham-qr-pos/guest-flow.webp", caption: "Guest ordering: scan, add, pay, follow (placeholder menu, simulated payment)" },
+      { type: "image", src: "/projects/norham-qr-pos/counter.webp", caption: "Counter POS: member points, discounts and SST on one screen" },
+      { type: "image", src: "/projects/norham-qr-pos/bar.webp", caption: "Preparation board for the bar, and the order-ready screen for guests" },
+      { type: "image", src: "/projects/norham-qr-pos/console.webp", caption: "The owner's console, filled with demo data" },
     ],
+    moodBoard: {
+      src: "/projects/norham-qr-pos/mood-board.webp",
+      alt: "Norham Coffee mood board: maroon and cream colour chips, wordmark, N monogram, type samples, drink photos, stone, oak and brass samples, and interface parts",
+      text: "Built from the client's brand direction. Maroon and cream lead; stone, oak, brass and olive come from the shop itself. On screen, maroon carries the main action and brass marks where you are.",
+    },
     fallbackIcon: "receipt",
     fallbackGradient: "from-[#7a1f26]/50 via-[#3a1014]/40 to-[#5a171b]/50",
     github: "#",
     demo: "#",
     highlights: [
-      "Table visits with one-time join codes and QR links, so a new group never sees the last group's orders",
-      "Phone ordering with priced modifiers, notes, cart and server-side price quotes",
-      "Payment adapter boundary with a development simulator; CHIP chosen as the gateway, Billplz kept as a fallback",
-      "Live order tracking with partial readiness, and receipts",
+      "One fixed QR per table: scanning opens the menu, and a new group never sees the last group's orders",
+      "Phone ordering with priced options, notes and suggested add-ons; every price is checked again on the server",
+      "Live order progress for guests, and an order-ready screen for the counter",
+      "Counter POS on an iPad with card and QR payments, discounts, SST and staff PIN sign-in",
       "Preparation board with ticket timers and a new-order chime",
-      "Counter POS for cash, card terminal and merchant QR payments",
-      "Item cancellation with recorded refunds, and a list of orders that need a payment review",
-      "Back office: menu and prices, sold out, options and charges, staff accounts, sales reports and an audit log",
-      "Role-based staff accounts (server, cashier, manager)",
+      "Loyalty points by phone number: collected on the phone or at the counter, spent at the counter",
+      "Refunds and cancellations need a manager's approval and are kept in an audit log",
+      "Owner's console for several outlets: sales, menu and prices, promotions, stock, floor plans and staff hours",
+      "End-of-day report for each outlet, and a daily sales journal for the accountant",
     ],
     milestones: [
       { label: "Milestone 1: one complete paid QR order", done: true },
@@ -216,7 +222,7 @@ export const PROJECTS: Project[] = [
       { label: "Milestone 4: production readiness", done: false },
     ],
     technicalDetails:
-      "A TypeScript monorepo with an Express 5 API, a customer app and a staff app built on TanStack Start and Tailwind, and shared packages for Zod schemas and UI. All pricing and business rules live in the API (Drizzle on PostgreSQL, Better Auth for staff sign-in); the web apps hold no secrets and proxy /api to it. Customer and staff apps run on separate origins, so they share no cookies, and only the staff origin may sign in. Development needs no Docker: an embedded PostgreSQL runs from npm, and seed scripts create the menu, eight tables and staff accounts. Integration tests cover the API, and Playwright scripts drive a real browser through a full order: a staff member seats a table, a guest joins with the code, orders with modifiers, gets a declined then a successful payment, the ticket appears once on the board, items are served and the receipt is retrieved. A second script covers cash and card POS sales, change, item cancellation and the refund on the receipt.",
+      "A TypeScript monorepo with an Express 5 API, three TanStack Start apps (guest, counter and console) styled with Tailwind, and shared packages for Zod schemas and UI. All pricing and business rules live in the API (Drizzle on PostgreSQL, Better Auth for staff sign-in); the web apps hold no secrets. Each app runs on its own address, so they share no cookies. Payments sit behind an adapter: a simulator for development, and a CHIP adapter tested against a local copy of its API but not yet against the real gateway. Integration tests cover the API, and Playwright scripts drive a real browser through ordering, the counter, refunds, roles, loyalty, stock and closing the day. It runs as a private test deployment with no real money.",
   },
   {
     slug: "kopi-saigon-app",
@@ -382,31 +388,34 @@ export const PROJECTS: Project[] = [
     role: "Solo Dev · Brand website",
     kind: "other",
     areas: ["web"],
-    summary: "A one-page site in English and Malay for a new specialty coffee bar, built around scroll motion.",
+    summary: "A one-page site for a new specialty coffee bar, built around cups and beans that move as you scroll.",
     description:
-      "The website for Norham Coffee, a specialty coffee bar opening at Publika, Kuala Lumpur. A one-page site in English and Malay with the café's story, signature drinks, menu, the room, a gallery, beans to take home and how to visit, built around scroll-driven motion.",
+      "The October 2026 website for Norham Coffee, a specialty coffee bar opening at Publika, Kuala Lumpur. One page takes visitors from the signature drinks to the room, the story behind the name, the beans and how to visit, with a careers page next to it. The café's site was redesigned in December 2026, so norhamcoffee.com looks different today.",
     tech: ["HTML", "CSS", "JavaScript", "GSAP", "ScrollTrigger", "Lenis"],
     contribution:
-      "Designed and built the site solo, from the maroon-and-cream design and the copy in both languages to the scroll animations.",
-    status: { label: "Live", tone: "live" },
-    image: "/projects/norham-coffee-website/thumbnail.webp",
+      "Designed and built the October versions solo: the maroon-and-cream look, the copy, the layouts and the scroll animation.",
+    status: { label: "October 2026 version", tone: "done" },
+    image: "/projects/norham-coffee-website/cover.webp",
     gallery: [
-      { type: "image", src: "/projects/norham-coffee-website/thumbnail.webp", caption: "Hero with floating beans and branded cups" },
-      { type: "image", src: "/projects/norham-coffee-website/the-room.webp", caption: "The room: photos pinned around the café story" },
-      { type: "image", src: "/projects/norham-coffee-website/beans.webp", caption: "Beans to take home" },
-      { type: "image", src: "/projects/norham-coffee-website/mobile.webp", caption: "On a phone" },
+      { type: "image", src: "/projects/norham-coffee-website/cover.webp", caption: "The opening screen, with the cups from the site (3D render, real page)" },
+      { type: "image", src: "/projects/norham-coffee-website/sections.webp", caption: "The room, the beans and the site on a phone" },
     ],
+    moodBoard: {
+      src: "/projects/norham-coffee-website/mood-board.webp",
+      alt: "Mood board for the Norham Coffee website: maroon, cream, caramel, peach and cocoa chips, wordmark, type samples, coffee bag, cups, beans and the site on a phone",
+      text: "Warm and a little nostalgic: soft Fraunces headlines, a handwritten accent, and the colours of the cups carried through the whole page.",
+    },
     fallbackIcon: "coffee",
     fallbackGradient: "from-[#7a1f26]/50 via-[#3a1014]/40 to-[#f5ece0]/20",
     github: "#",
-    demo: "https://norhamcoffee.com",
+    demo: "#",
     highlights: [
-      "English and Malay with a language toggle",
-      "Scroll-driven animation with GSAP ScrollTrigger and SplitText",
-      "Smooth scrolling with Lenis",
-      "Open-now badge from the café's opening hours",
+      "The three cups rise out of the opening screen and line up as the signature drinks while you scroll",
+      "Full-screen menu that opens as a circle growing from the Menu button",
+      "Photo cards that drift at different speeds over the room",
+      "Hand-written scroll code in plain JavaScript, with no build step",
+      "An earlier October version in English and Malay, animated with GSAP ScrollTrigger and Lenis",
       "Respects reduced-motion settings",
-      "Plain HTML, CSS and JavaScript, no build step",
     ],
   },
   {

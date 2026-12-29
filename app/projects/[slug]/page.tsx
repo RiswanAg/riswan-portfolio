@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Award, Check, CheckCircle2, ChevronDown, Circle, FileText, PlayCircle } from "lucide-react";
 import { PROJECTS } from "@/lib/data";
@@ -170,6 +171,27 @@ export default async function ProjectPage({
               </Reveal>
             </aside>
           </div>
+
+          {project.moodBoard && (
+            <Reveal className="mt-20">
+              <div className="grid gap-x-10 gap-y-4 lg:grid-cols-[1fr_1.6fr] lg:items-end">
+                <div>
+                  <Eyebrow>Look and feel</Eyebrow>
+                  <h2 className="mt-4 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Mood board</h2>
+                </div>
+                <p className="max-w-2xl text-base leading-relaxed text-dim">{project.moodBoard.text}</p>
+              </div>
+              <div className="relative mt-8 aspect-video w-full overflow-hidden rounded-3xl border border-line bg-surface-2">
+                <Image
+                  src={project.moodBoard.src}
+                  alt={project.moodBoard.alt}
+                  fill
+                  sizes="(min-width: 1152px) 1088px, 92vw"
+                  className="object-cover"
+                />
+              </div>
+            </Reveal>
+          )}
 
           {(project.achievements || project.highlights || project.milestones || project.technicalDetails) && (
             <div className="mt-20 space-y-14">
