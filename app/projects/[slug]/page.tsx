@@ -132,6 +132,10 @@ export default async function ProjectPage({
                       <>
                         <ItchIcon /> Play on itch.io
                       </>
+                    ) : project.demo.includes("play.google.com") ? (
+                      <>
+                        <ArrowUpRight size={17} aria-hidden /> View on Google Play
+                      </>
                     ) : project.kind === "video" ? (
                       <>
                         <PlayCircle size={17} aria-hidden /> Watch on YouTube

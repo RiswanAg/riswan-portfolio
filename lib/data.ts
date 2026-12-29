@@ -120,9 +120,9 @@ export type ProjectArea = "web" | "ai" | "game" | "video";
 export const FEATURED_PROJECT_SLUGS = [
   "norham-qr-pos",
   "pencak",
+  "kopi-saigon-app",
   "signspeak-bim",
   "kopi-saigon-dashboard",
-  "saigonista",
 ] as const;
 
 export type Project = {
@@ -217,6 +217,46 @@ export const PROJECTS: Project[] = [
     ],
     technicalDetails:
       "A TypeScript monorepo with an Express 5 API, a customer app and a staff app built on TanStack Start and Tailwind, and shared packages for Zod schemas and UI. All pricing and business rules live in the API (Drizzle on PostgreSQL, Better Auth for staff sign-in); the web apps hold no secrets and proxy /api to it. Customer and staff apps run on separate origins, so they share no cookies, and only the staff origin may sign in. Development needs no Docker: an embedded PostgreSQL runs from npm, and seed scripts create the menu, eight tables and staff accounts. Integration tests cover the API, and Playwright scripts drive a real browser through a full order: a staff member seats a table, a guest joins with the code, orders with modifiers, gets a declined then a successful payment, the ticket appears once on the board, items are served and the receipt is retrieved. A second script covers cash and card POS sales, change, item cancellation and the refund on the receipt.",
+  },
+  {
+    slug: "kopi-saigon-app",
+    title: "Kopi Saigon App",
+    role: "UI/UX Designer & App Developer · Part of the team",
+    kind: "other",
+    areas: ["web"],
+    summary: "The coffee chain's official app: order ahead, pay, follow the order and earn points. Live on Google Play.",
+    description:
+      "The official mobile app for Kopi Saigon, a Malaysian coffee chain. Customers pick an outlet, customise a drink, pay, and follow the order until it is ready to collect. The same app holds their KS Balance, points and member tier, vouchers, gift cards and KS Mart, the brand's merchandise shop. It is on Google Play as a beta with a limited set of outlets.",
+    tech: ["Flutter", "Dart", "Riverpod", "Google Maps", "UI/UX Design"],
+    contribution:
+      "UI/UX designer and app developer, as part of the development team. I designed the screens and flows, from sign-in and ordering to checkout, order tracking, rewards, gift cards and KS Mart, and built features in the app together with the other developers.",
+    status: { label: "Live beta", tone: "live" },
+    image: "/projects/kopi-saigon-app/thumbnail.webp",
+    // App screens from version 1.1.0 (28 Dec 2026), with a sample customer and sample orders.
+    gallery: [
+      { type: "image", src: "/projects/kopi-saigon-app/thumbnail.webp", caption: "Outlets, menu, home, drink and rewards (sample customer data)" },
+      { type: "image", src: "/projects/kopi-saigon-app/ordering.webp", caption: "Ordering: choose an outlet by state, browse the menu, set the drink options, check out" },
+      { type: "image", src: "/projects/kopi-saigon-app/checkout.webp", caption: "Paying: payment methods, vouchers, a notice when the outlet is busy, and KS Balance top-up" },
+      { type: "image", src: "/projects/kopi-saigon-app/tracking.webp", caption: "Tracking: the order is sent, received, made and ready to collect" },
+      { type: "image", src: "/projects/kopi-saigon-app/rewards.webp", caption: "Loyalty: points and tiers, turning points into balance, vouchers and gift cards" },
+      { type: "image", src: "/projects/kopi-saigon-app/ks-mart.webp", caption: "KS Mart: merchandise from the home screen to the cart" },
+      { type: "image", src: "/projects/kopi-saigon-app/sign-in.webp", caption: "Welcome screens and sign-in with a code" },
+    ],
+    fallbackIcon: "coffee",
+    fallbackGradient: "from-[#e2b44a]/50 via-[#783819]/40 to-[#3b1a0b]/50",
+    github: "#",
+    demo: "https://play.google.com/store/apps/details?id=com.kopisaigon.coffee",
+    highlights: [
+      "Outlet picker by state, with search and a map",
+      "Menu search, drink options and add-ons",
+      "Checkout with KS Balance, e-wallet, online banking or card, plus vouchers",
+      "Busy-outlet notice with the expected wait, shown before the customer commits",
+      "Order stages from received to ready, with a pickup number",
+      "Points, four member tiers, missions and a daily check-in",
+      "Points turned into KS Balance",
+      "Gift cards sent by email or WhatsApp and redeemed with a code",
+      "KS Mart, a merchandise shop with its own cart",
+    ],
   },
   {
     slug: "saigonista",
@@ -1119,11 +1159,12 @@ export const EXPERIENCES: Experience[] = [
     role: "Web Development Intern",
     organisation: "Kopi Saigon · Industrial Training",
     summary:
-      "Building the web side of a coffee business: its website, internal dashboards and QR ordering.",
+      "Building the digital side of a coffee chain: its app, website, internal dashboards and QR ordering.",
     highlight: "Industrial Training",
     description:
-      "Industrial training placement at Kopi Saigon, where I work on the business's web presence and the systems behind it: the website, dashboards that give the team a view of day-to-day operations, and a QR ordering and POS flow that lets customers order straight from the table.",
-    tags: ["Next.js", "TypeScript", "Dashboards", "QR Ordering", "POS"],
+      "Industrial training placement at Kopi Saigon, where I work on the business's web presence and the systems behind it: the website, dashboards that give the team a view of day-to-day operations, and a QR ordering and POS flow that lets customers order straight from the table. I am also part of the team behind the Kopi Saigon app on Google Play, as UI/UX designer and app developer.",
+    tags: ["Next.js", "TypeScript", "Flutter", "UI/UX", "Dashboards", "QR Ordering", "POS"],
+    projectSlug: "kopi-saigon-app",
   },
   {
     period: "2026 – Present",
